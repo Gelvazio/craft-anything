@@ -84,3 +84,21 @@ Craft Anything is a native, pure-Rust app that shows anyone how a piece of softw
 ## Checks
 
 For the crates you changed: `cargo xtask fmt`, `cargo test -p <crates>`, `cargo clippy -p <crates> --all-targets -- -D warnings`. Also, when they apply: `cargo build -p craft-anything-cli` (two `crates/ai` tests start it), `cargo xtask layers`, `cargo xtask locks`, `cargo xtask secrets`, `cargo xtask wasm` (L0-L2) and `cargo xtask tools` (after adding tools; commit `docs/tools.md`).
+
+<!-- rules-local:inicio -->
+## Regras globais (rules-local)
+
+No início da sessão, antes do primeiro pedido, rode na raiz do projeto:
+
+```
+node rules-local/sessao.mjs
+```
+
+Leia as linhas que começam com `rules-local:`:
+
+- `versão igual`, `sem acesso`, `nuvem inconsistente` ou `outra sessão`: siga o pedido.
+- `DISPARAR A SINCRONIZAÇÃO DE TASKS`: faça a sincronização de tasks antes do pedido, como manda
+  `rules-local/regras/rules-local.md`.
+
+Não edite a pasta `rules-local/` à mão. Ela é gerada pelo script.
+<!-- rules-local:fim -->
